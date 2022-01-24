@@ -15,6 +15,8 @@ A `path` is simply a slash-separated series of nested tags you need to traverse 
 ```
 Use `path` /A/B for the row entries and then `path` /C for the id column.
 
+No other XPath features are available at the moment, but they may be added if a good use-case turns up.
+
 ## Options
 
  * `name` &lt;string> [required]

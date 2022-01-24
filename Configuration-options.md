@@ -1,9 +1,26 @@
 This page documents all the configuration items available in the `xml-to-postgres` YAML format. It is expected that you'll have a separate config for each type of XML document that you'll be converting.
 
+## Path specifications
+
+A `path` is simply a slash-separated series of nested tags you need to traverse in the XML document to get to the required node. It's like the most basic application of XPath, so in a document like this:
+```
+<A>
+  <B>
+    <C>id1</C>
+  </B>
+  <B>
+    <C>id2</C>
+  </B>
+</A>
+```
+Use `path` /A/B for the row entries and then `path` /C for the id column.
+
+## Options
+
  * `name` &lt;string> [required]
 Sets the name of the main SQL table for this dataset
  * `path` &lt;string> [required]
-Sets the path to the repeating tag that contains the row entries
+Sets the path to the repeating element that contains the row entries
  * `file` &lt;string>
 Sets the output filename for the main table; if not present the data will be sent to stdout
  * `skip` &lt;string>

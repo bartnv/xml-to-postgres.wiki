@@ -25,7 +25,7 @@ Defines the columns for the main table
       * `xmltotext`
         Converts all child nodes to a single text column, including XML tags and attributes
       * `gmltoewkb`
-        Interprets the data as GML and converts it into EWKB for fast importing into PostGIS ([WARNING experimental](https://github.com/bartnv/xml-to-postgres/wiki/GML-conversion))
+        Interprets the data as GML and converts it into EWKB for fast importing into PostGIS ([WARNING](https://github.com/bartnv/xml-to-postgres/wiki/GML-conversion))
    * `mult` &lt;boolean>
      Forces the use of multitype (e.g. MultiPolygon) with EWKB output (only relevant with conv: gmltoewkb)
    * `bbox` &lt;string>

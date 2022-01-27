@@ -39,6 +39,8 @@ Defines the columns for the main table
      Sets a text string to find (and replace through the next field) in the data for this column
    * `repl` &lt;string>
      Sets the replacement string to be used with `find`
+   * `trim` &lt;boolean>
+     Collapses any linebreaks and surrounding whitespace in text nodes into a single space character
    * `conv` &lt;string>
      Enables a conversion function to be run on the data for this column; currently available functions are:
       * `xmltotext`

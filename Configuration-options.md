@@ -25,6 +25,21 @@ Sets the name of the main SQL table for this dataset
 Sets the path to the repeating element that contains the row entries
  * `file` &lt;string>
 Sets the output filename for the main table; if not present the data will be sent to stdout
+ * `emit` &lt;string>
+A comma-separated string of additional SQL statements to be included in the output\
+Currently available are:
+   * `copy_from`
+     Adds a "COPY &lt;table> FROM stdin" statement\
+     This allows the data to be preceded/followed by other SQL statements; as such all other emit options imply `copy_from`
+   * `create_table`
+     Adds a "CREATE TABLE IF NOT EXISTS" statement that defines a table based on the columns specified below\
+     The datatype of each column will be 'text' unless it has a specific `type` set
+   * `drop_table`
+     Adds a "DROP TABLE IF EXISTS" statement
+   * `truncate`
+     Adds a "TRUNCATE &lt;table>" statement
+   * `start_trans`
+     Wraps all statements in an explicit transaction
  * `skip` &lt;string>
 Defines a sub-path to skip entirely (purely for performance reasons)
  * `cols` &lt;array of objects> [required]
@@ -42,7 +57,8 @@ Defines the columns for the main table
    * `trim` &lt;boolean>
      Collapses any linebreaks and surrounding whitespace in text nodes into a single space character
    * `conv` &lt;string>
-     Enables a conversion function to be run on the data for this column; currently available functions are:
+     Enables a conversion function to be run on the data for this column\
+     Currently available functions are:
       * `xmltotext`
         Converts all child nodes to a single text column, including XML tags and attributes
       * `gmltoewkb`
@@ -52,7 +68,8 @@ Defines the columns for the main table
    * `bbox` &lt;string>
      Limits the output features within the requested boundary box (format: "minx,miny maxx,maxy", only relevant with conv: gmltoewkb)
    * `cons` &lt;string>
-     Enables a consolidation function to deal with repeating elements; currently available functions are:
+     Enables a consolidation function to deal with repeating elements\
+      Currently available functions are:
       * `first`
         Takes the first occurrence (in XML document order) and ignores any others
       * `append`
@@ -62,6 +79,10 @@ Defines the columns for the main table
    * `excl` &lt;regex string>
      Filters the result set (after include above) by a regex match on this column; a match will cause the entire row to be skipped
    * `hide` &lt;boolean>
-     Omits the column from the output; enable this to use a column with `incl`/`excl` but not include it in the output
+     Omits the column from the output\
+     Enable this to use a column with `incl`/`excl` but not include it in the output
    * `cols` &lt;array of objects>
-     Defines this path as the start of a 'subtable', a nested set of columns that will be saved into a separate table with a one-to-many relationship to the parent table. The value of the first column of the parent table will be saved as the first column of the subtable, to be used as a foreign key. This set of columns can use any option documented above. The subtable column itself is required to have a `file` field, because the subtable output cannot be mixed with the main table.
+     Defines this path as the start of a 'subtable', a nested set of columns that will be saved into a separate table with a one-to-many relationship to the parent table\
+     The value of the first column of the parent table will be saved as the first column of the subtable, to be used as a foreign key\
+     This set of columns can use any option documented above\
+     The subtable column itself is required to have a `file` field, because the subtable output cannot be mixed with the main table

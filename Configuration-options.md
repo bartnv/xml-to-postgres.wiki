@@ -27,6 +27,7 @@ Sets the path to the repeating element that contains the row entries
 Sets the output filename for the main table; if not present the data will be sent to stdout
  * `emit` &lt;string>\
 A comma-separated string of additional SQL statements to be included in the output\
+These are convenience functions to make it easier to pipe output straight into psql\
 Currently available are:
    * `copy_from`
      Adds a "COPY &lt;table> FROM stdin" statement\

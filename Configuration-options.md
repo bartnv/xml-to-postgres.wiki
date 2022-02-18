@@ -32,12 +32,12 @@ Currently available are:
      Adds a "COPY &lt;table> FROM stdin" statement\
      This allows the data to be preceded/followed by other SQL statements; as such all other emit options imply `copy_from`
    * `create_table`
-     Adds a "CREATE TABLE IF NOT EXISTS" statement that defines a table based on the columns specified below\
+     Adds a "CREATE TABLE" statement that defines a table based on the columns specified below\
      The datatype of each column will be 'text' unless it has a specific `type` set
    * `drop_table`
-     Adds a "DROP TABLE IF EXISTS" statement
+     Adds a "DROP TABLE" statement
    * `truncate`
-     Adds a "TRUNCATE &lt;table>" statement
+     Adds a "TRUNCATE" statement
    * `start_trans`
      Wraps all statements in an explicit transaction
  * `skip` &lt;string>

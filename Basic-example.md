@@ -6,7 +6,7 @@ file: books.dump
 path: /catalog/book
 cols:
  - name: id
-   path: ""
+   path: /
    attr: id
  - name: author
    path: /author

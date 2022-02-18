@@ -30,7 +30,8 @@ A comma-separated string of additional SQL statements to be included in the outp
 Currently available are:
    * `copy_from`
      Adds a "COPY &lt;table> FROM stdin" statement\
-     This allows the data to be preceded/followed by other SQL statements; as such all other emit options imply this option
+     This allows the data to be preceded/followed by other SQL statements\
+     As such all other emit options imply this option
    * `create_table`
      Adds a "CREATE TABLE" statement that defines a table based on the columns specified below\
      The datatype of each column will be 'text' unless it has a specific `type` set

@@ -51,7 +51,7 @@ Defines the columns for the main table
      Sets the path to the data for this column
    * `type` &lt;string>\
      Defines the datatype for this column\
-     Only used for the "emit: create_table" function; no type conversion is performed
+     Only used for the "emit: create_table" function; no type checking or conversion is performed
    * `attr` &lt;string>\
      Causes the data for this column to be taken from the named attribute rather than the text node of the element
    * `find` &lt;string>\

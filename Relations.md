@@ -1,0 +1,1 @@
+Detail the way the 'file' and 'norm' options create relations.

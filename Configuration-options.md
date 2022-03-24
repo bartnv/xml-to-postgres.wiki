@@ -49,6 +49,10 @@ Defines the columns for the main table
      Sets the name of this column
    * `path` &lt;string> [required]\
      Sets the path to the data for this column
+   * `seri` &lt;boolean>\
+     Fills this column with an auto-incrementing integer instead of reading data out of the XML\
+     This option can be useful if you want to use subtables but have no unique key available\
+     Ignores the 'path' and all other column options
    * `type` &lt;string>\
      Defines the datatype for this column\
      Only used for the "emit: create_table" function; no type checking or conversion is performed

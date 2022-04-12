@@ -4,7 +4,7 @@ Subtables are controlled by the 'file' and 'norm' options that can be set on col
 
 All three possibilities above can optionally be combined with a 'cols' option to specify multiple columns to be included in the subtable. In this case, `xml-to-postgres` once again expects the first defined column for each table to be a unique key. As a special case, you can have a many-to-many relation with additional attributes on the crosslink table by putting the 'file' option on one subtable and then the 'norm' option on another subtable below it (see below for an example of this).
 
-## Examples
+## Basic examples
 
 These examples extend the [basic example](https://github.com/bartnv/xml-to-postgres/wiki/Basic-example) used elsewhere in this wiki. It defines a main table 'books' with a unique id as its first column (as required by many of the examples).
 
@@ -12,7 +12,7 @@ These examples extend the [basic example](https://github.com/bartnv/xml-to-postg
 
 Here we've added the 'file' option to the authors column. This allows a book to have multiple authors, which will be written out to the separate file 'authors.dump'. This file will then contain two columns, first the 'id' column of the books table and then the column with the author name.
 
-```
+```yaml
 name: books
 file: books.dump
 path: /catalog/book
@@ -29,7 +29,7 @@ cols:
 
 Here we've added the 'norm' option to the authors column. With this we're back to a book having only a single author, but the author names will be deduplicated so that each author only appears once in 'authors.dump'. To make this work, `xml-to-postgres` will generate a unique id for each author and store that as a foreign key in the 'author' column of the books table. The 'authors.dump' file will again contain two columns, this time the id column will be its own unique id and then again the column with the author name.
 
-```
+```yaml
 name: books
 file: books.dump
 path: /catalog/book
@@ -46,7 +46,7 @@ cols:
 
 Here we combine these possibilities by adding both the 'file' and the 'norm' options to the author column. This produces a many-to-many relation between books and authors, as it is in reality. The 'book_author.dump' file will then contain two columns with foreign keys, the first column having the id of the book and the second column having the generated id for the author. The 'authors.dump' file will once again contain two columns with first its own unique id and then the author name.
 
-```
+```yaml
 name: books
 file: books.dump
 path: /catalog/book
@@ -60,4 +60,88 @@ cols:
    norm: authors.dump
 ```
 
-TODO: create examples for the options combined with 'cols'
+## Examples with multiple columns
+
+To demonstrate subtables with multiple columns we'll need to extend the example XML a little bit, like this:
+
+```xml
+<?xml version="1.0"?>
+<catalog>
+   <book id="bk101">
+      <author role="Main author">
+        <name>Gambardella, Matthew</name>
+        <gender>male</gender>
+      </author>
+      <title>XML Developer's Guide</title>
+      <genre>Computer</genre>
+      <price>44.95</price>
+      <publish_date>2000-10-01</publish_date>
+      <description>An in-depth look at creating applications
+      with XML.</description>
+   </book>
+   <book id="bk102">
+      <author role="Main author">
+        <name>Ralls, Kim</name>
+        <gender>female</gender>
+      </author>
+      <author role="Editor">
+        <name>Gambardella, Matthew</name>
+      </author>
+      <title>Midnight Rain</title>
+      <genre>Fantasy</genre>
+      <price>5.95</price>
+      <publish_date>2000-12-16</publish_date>
+      <description>A former architect battles corporate zombies,
+      an evil sorceress, and her own childhood to become queen
+      of the world.</description>
+   </book>
+</catalog>
+```
+
+Note how the element set for author has changed.
+
+### One-to-many relation
+
+Here we return to the basic one-to-many relation, but this time we have multiple columns about each author. The `file` option again causes these columns to be written out to a separate file, along with the foreign key for each book.
+
+```yaml
+name: books
+file: books.dump
+path: /catalog/book
+cols:
+ - name: id
+   path: /
+   attr: id
+ - name: author
+   path: /author
+   file: authors.dump
+   cols:
+   - name: name
+     path: /name
+   - name: gender
+     path: /gender
+```
+
+### Many-to-one relation
+
+
+
+```yaml
+name: books
+file: books.dump
+path: /catalog/book
+cols:
+ - name: id
+   path: /
+   attr: id
+ - name: author
+   path: /author
+   norm: authors.dump
+   cols:
+   - name: id
+     seri: true
+   - name: name
+     path: /name
+   - name: gender
+     path: /gender
+```

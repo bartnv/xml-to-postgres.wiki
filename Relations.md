@@ -124,7 +124,7 @@ cols:
 
 ### Many-to-one relation
 
-
+This demonstrates the many-to-one relation with multiple columns. Because the example XML contains no unique id (primary key) for the authors, we use the `seri` option to generate one. The result is that the generated ids appear in the second ('author') column of the books table and the first column of the authors table. Because one of the books has multiple authors, this configuration will generate a warning that only the first author is included. Normally you'd fix that by making it a many-to-many relation (see below), but this is just an example.
 
 ```yaml
 name: books
@@ -145,3 +145,7 @@ cols:
    - name: gender
      path: /gender
 ```
+
+## Many-to-many relation
+
+TODO

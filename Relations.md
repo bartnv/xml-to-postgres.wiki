@@ -146,6 +146,33 @@ cols:
      path: /gender
 ```
 
-## Many-to-many relation
+### Many-to-many relation
 
-TODO
+This example demonstrates a many-to-many relation with a 'role' column which describes the relation between book and author and as such needs to go into the link table. To make this happen we have a 'file' option for author on the first level which also contains the 'role' column. Then there is another level for 'author' which writes out the normalized 'authors.sql' file. Because the author elements in the XML don't include a unique id, we need to provide that through the use of a virtual id column with the 'seri' option to generate a serial.
+
+```yaml
+name: books
+file: books.dump
+path: /catalog/book
+cols:
+ - name: id
+   path: /
+   attr: id
+ - name: author
+   path: /author
+   file: books_authors.dump
+   cols:
+   - name: role
+     path: /
+     attr: role
+   - name: author
+     path: /
+     norm: authors.sql
+     cols:
+     - name: id
+       seri: true
+     - name: name
+       path: /name
+     - name: gender
+       path: /gender
+```

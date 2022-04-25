@@ -6,7 +6,7 @@
 
 Hieronder een voorbeeld om de BAG Extract gescript te importeren:
 
-```
+```sh
 #!/bin/sh
 
 echo "Download BAG Extract..."

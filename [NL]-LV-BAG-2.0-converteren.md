@@ -34,7 +34,7 @@ Dit script gebruikt streaming ZIP input en pakt de bron-XML dus nooit helemaal u
 
 Bovenstaand script levert .dump-bestanden op die in PostgreSQL ingelezen kunnen worden met een \copy commando in de psql client, bijv. zo:
 
-    psql# \copy bag_pand from 'bag-pand.dump'
+    psql# \copy bag_pand from 'bag_pand.dump'
 
 Dit vereist wel dat er al een tabel "bag_pand" in de database aanwezig is met dezelfde kolommen in dezelfde volgorde. Tijdens het testen kan het handig zijn als er automatisch een tabel met de juiste kolommen wordt aangemaakt. Je kan dit doen door in elk .yaml-bestand op het hoogste niveau een regel toe te voegen met "emit: drop_table,create_table". Dit maakt van de .dump-files feitelijk SQL-scripts, met daarin een DROP TABLE, een CREATE TABLE met de juiste kolommen en een COPY .. FROM STDIN statement. Deze files kunnen direct naar de psql client gestuurd worden, bijv. zo:
 

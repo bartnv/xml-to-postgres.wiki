@@ -75,11 +75,13 @@ Defines the columns for the main table
      Forces the use of multitype (e.g. MultiPolygon) with EWKB output (only relevant with conv: gmltoewkb)
    * `bbox` &lt;string>\
      Limits the output features within the requested boundary box (format: "minx,miny maxx,maxy", only relevant with conv: gmltoewkb)
-   * `cons` &lt;string>\
-     Enables a consolidation function to deal with repeating elements\
+   * `aggr` &lt;string>\
+     Enables an aggregation function to deal with repeating elements\
       Currently available functions are:
       * `first`
-        Takes the first occurrence (in XML document order) and ignores any others
+        Takes the first occurrence (in XML document order) and ignores any later ones
+      * `last`
+        Takes the last occurrence (in XML document order) and ignores any earlier ones
       * `append`
         Concatenates all occurrences into a single string separated by commas
    * `incl` &lt;regex string>\
@@ -89,8 +91,11 @@ Defines the columns for the main table
    * `hide` &lt;boolean>\
      Omits the column from the output\
      Enable this to use a column with `incl`/`excl` but not include it in the output
+   * `norm` &lt;string>\
+     Sets a path specifying the output file to write a normalized (deduplicated) table for this column into\
+     Regular columns are deduplicated on their unique values; subtable columns are deduplicated on their first configured column
    * `cols` &lt;array of objects>\
      Defines this path as the start of a 'subtable', a nested set of columns that will be saved into a separate table with a one-to-many relationship to the parent table\
      The value of the first column of the parent table will be saved as the first column of the subtable, to be used as a foreign key\
      This set of columns can use any option documented above\
-     The subtable column itself is required to have a `file` field, because the subtable output cannot be mixed with the main table
+     The subtable column itself is required to have a `file` field (containing a path for the output file), because the subtable output cannot be mixed with the main table

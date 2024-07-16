@@ -42,4 +42,4 @@ Dit vereist wel dat er al een tabel "bag_pand" in de database aanwezig is met de
 
 ## Performance
 
-Op een redelijk snelle server (Intel Xeon E-2236 CPU @ 3.40GHz) draait deze voorbeeld-conversie in zo'n 16 minuten. De hoeveelheid RAM is niet relevant; het gebruik blijft onder de 10MB. Aantal cores is ook niet relevant, want `xml-to-postgres` is vooralsnog single-threaded. Dit laatste zal nog wel eens veranderen, maar er is niet veel gelegenheid voor parallellisme omdat de XML lineair verwerkt wordt.
+Op een redelijk snelle server (Intel Xeon E-2236 CPU @ 3.40GHz) draait deze voorbeeld-conversie in zo'n 16 minuten. De hoeveelheid RAM is niet relevant; het gebruik blijft onder de 10MB omdat `xml-to-postgres` streaming reads en streaming writes gebruikt en dus nooit meer dan 1 à 2 records tegelijk in het geheugen heeft.

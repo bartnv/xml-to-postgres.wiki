@@ -45,7 +45,7 @@ Currently available are:
 Defines a sub-path to skip entirely (purely for performance reasons)
  * `hush` &lt;string>\
     A comma-separated string of logging levels to silence\
-    Valid values are "info", "notice" and "warning"
+    Valid values are `info`, `notice` and `warning`
  * `cols` &lt;array of objects> [required]\
 Defines the columns for the main table
    * `name` &lt;string> [required]\

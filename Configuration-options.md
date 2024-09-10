@@ -70,14 +70,14 @@ Defines the columns for the main table
    * `conv` &lt;string>\
      Enables a conversion function to be run on the data for this column\
      Currently available functions are:
-      * `xmltotext`
+      * `xml-to-text`
         Converts all child nodes to a single text column, including XML tags and attributes
-      * `gmltoewkb`
+      * `gml-to-ewkb`
         Interprets the data as GML and converts it into EWKB for fast importing into PostGIS ([WARNING](https://github.com/bartnv/xml-to-postgres/wiki/GML-conversion))
    * `mult` &lt;boolean>\
-     Forces the use of multitype (e.g. MultiPolygon) with EWKB output (only relevant with conv: gmltoewkb)
+     Forces the use of multitype (e.g. MultiPolygon) with EWKB output (only relevant with conv: gml-to-ewkb)
    * `bbox` &lt;string>\
-     Limits the output features within the requested boundary box (format: "minx,miny maxx,maxy", only relevant with conv: gmltoewkb)
+     Limits the output features within the requested boundary box (format: "minx,miny maxx,maxy", only relevant with conv: gml-to-ewkb)
    * `aggr` &lt;string>\
      Enables an aggregation function to deal with repeating elements\
       Currently available functions are:
